@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,output=1,output=1,PASS,"eval_controller_logic(0, 1, 1, 1) => OK: reset=0, enable=1, a=1, b=1 -> out=1"
+T02,Missing or empty input,"ERROR: Missing or empty value in input_a (do not silently replace)","ERROR: Missing or empty value in 'input_a'",PASS,"eval_controller_logic(0, 1, '', 1) => ERROR: Missing or empty value in 'input_a'"
+T03,Constraint violation,"ERROR: Constraint violation in enable=2 (must be binary 0 or 1)","ERROR: Constraint violation in 'enable=2' (must be binary 0 or 1)",PASS,"eval_controller_logic(0, 2, 1, 1) => ERROR: Constraint violation in 'enable=2' (must be binary 0 or 1)"
+```
